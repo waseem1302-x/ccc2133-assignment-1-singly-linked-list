@@ -3,17 +3,23 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Scanner;
 
 /**
  * Main.java: driver program for Assignment 1.
  *
- * <p>All data comes from CSV files in the same directory as the program
- * (students.csv for the functional tests, students1000.csv for the
- * performance tests). There is no keyboard input anywhere in this
- * program: all data comes from CSV files; there is no keyboard
- * input anywhere in this program.</p>
+ * <p>How it runs: the program loads students.csv, shows the list,
+ * and then shows a menu. Nothing else happens on its own: every
+ * operation (add, insert, delete, search) runs only when the user
+ * picks it from the menu and types the data. Adding ten students
+ * needs no new code: pick "Add students from a CSV file" and give
+ * the file name, and one loop adds all of them; or pick addFirst /
+ * addLast and type each student once. When the user picks Exit (0),
+ * the list is saved back to students.csv, so the file always holds
+ * the latest list.</p>
  *
- * <p>Runs, in order:</p>
+ * <p>The assignment test cases are still in this file and run from
+ * menu option 10, on fresh lists, exactly as the report describes:</p>
  * <ol>
  *   <li>Test Case 1: normal operations on students.csv (display after
  *       every operation).</li>
@@ -45,15 +51,219 @@ public class Main {
         System.out.println("Singly Linked List in Java (Student Records)");
         System.out.println("============================================================");
 
-        LinkedList list1 = testCase1NormalOperations();
-        testCase2EdgeCases();
-        section65RequiredExample();
-        testCase3Performance();
-
+        LinkedList list = new LinkedList();
+        StudentDataLoader.load("students.csv", list);
         System.out.println();
-        System.out.println("[SAVE] Save the Test Case 1 list to students.csv (extra feature: the same file now holds the updated list)");
-        StudentDataLoader.save("students.csv", list1);
-        System.out.println("Note: run the program again to load the updated file.");
+        System.out.println("Current list (size = " + list.getSize() + "):");
+        list.display();
+
+        Scanner in = new Scanner(System.in);
+        interactiveMenu(in, list);
+        in.close();
+    }
+
+    // ------------------------------------------------------------------
+    // INTERACTIVE MENU
+    // ------------------------------------------------------------------
+    /**
+     * Holds one student's five fields, typed by the user at the menu.
+     * The menu reads the fields once here, then passes them to
+     * addFirst / addLast / insertAt, so adding a student never needs
+     * a new line of code per student.
+     */
+    private static class StudentData {
+        String name;
+        String course;
+        int credit;
+        double grade;
+        double cgpa;
+    }
+
+    /** Prints the menu. The list shown above it is always current. */
+    private static void printMenu() {
+        System.out.println();
+        System.out.println("------------------------------------------------------------");
+        System.out.println("MENU - pick an operation (0-11)");
+        System.out.println("------------------------------------------------------------");
+        System.out.println(" 1. Add a student at the start (addFirst)");
+        System.out.println(" 2. Add a student at the end (addLast)");
+        System.out.println(" 3. Insert a student at an index (insertAt)");
+        System.out.println(" 4. Delete the first student (deleteFirst)");
+        System.out.println(" 5. Delete the last student (deleteLast)");
+        System.out.println(" 6. Delete a student at an index (deleteAt)");
+        System.out.println(" 7. Search a student by name");
+        System.out.println(" 8. Show the list");
+        System.out.println(" 9. Add students from a CSV file (any number, one loop)");
+        System.out.println("10. Run the assignment test cases (Test Case 1, 2, 6.5, 3)");
+        System.out.println("11. Save the list to students.csv now");
+        System.out.println(" 0. Save and exit");
+    }
+
+    /**
+     * Runs the menu loop on the given list until the user picks 0.
+     * Nothing happens on its own: every operation runs only when
+     * picked here, and the list is saved to students.csv on exit.
+     */
+    private static void interactiveMenu(Scanner in, LinkedList list) {
+        while (true) {
+            printMenu();
+            int choice = readInt(in, "Choose an option (0-11): ");
+            switch (choice) {
+                case 1: {
+                    StudentData s = readStudentData(in);
+                    try {
+                        list.addFirst(s.name, s.course, s.credit, s.grade, s.cgpa);
+                        System.out.println("Added at the start. Size = " + list.getSize() + ":");
+                    } catch (IllegalArgumentException e) {
+                        System.out.println("Not added: " + e.getMessage());
+                    }
+                    list.display();
+                    break;
+                }
+                case 2: {
+                    StudentData s = readStudentData(in);
+                    try {
+                        list.addLast(s.name, s.course, s.credit, s.grade, s.cgpa);
+                        System.out.println("Added at the end. Size = " + list.getSize() + ":");
+                    } catch (IllegalArgumentException e) {
+                        System.out.println("Not added: " + e.getMessage());
+                    }
+                    list.display();
+                    break;
+                }
+                case 3: {
+                    int index = readInt(in, "Insert at index (0 = start, " + list.getSize() + " = end): ");
+                    StudentData s = readStudentData(in);
+                    try {
+                        boolean ok = list.insertAt(index, s.name, s.course, s.credit, s.grade, s.cgpa);
+                        if (ok) {
+                            System.out.println("Inserted at index " + index + ". Size = " + list.getSize() + ":");
+                        } else {
+                            System.out.println("Invalid index, nothing inserted. Size = " + list.getSize() + ":");
+                        }
+                    } catch (IllegalArgumentException e) {
+                        System.out.println("Not inserted: " + e.getMessage());
+                    }
+                    list.display();
+                    break;
+                }
+                case 4: {
+                    if (list.deleteFirst()) {
+                        System.out.println("First student deleted. Size = " + list.getSize() + ":");
+                    } else {
+                        System.out.println("List is empty, nothing to delete.");
+                    }
+                    list.display();
+                    break;
+                }
+                case 5: {
+                    if (list.deleteLast()) {
+                        System.out.println("Last student deleted. Size = " + list.getSize() + ":");
+                    } else {
+                        System.out.println("List is empty, nothing to delete.");
+                    }
+                    list.display();
+                    break;
+                }
+                case 6: {
+                    int index = readInt(in, "Delete at index: ");
+                    if (list.deleteAt(index)) {
+                        System.out.println("Deleted at index " + index + ". Size = " + list.getSize() + ":");
+                    } else {
+                        System.out.println("Invalid index, nothing deleted. Size = " + list.getSize() + ":");
+                    }
+                    list.display();
+                    break;
+                }
+                case 7: {
+                    String name = readText(in, "Search name: ");
+                    printSearch(list, name);
+                    break;
+                }
+                case 8: {
+                    System.out.println("Current list (size = " + list.getSize() + "):");
+                    list.display();
+                    break;
+                }
+                case 9: {
+                    String file = readText(in, "CSV file to add from (e.g. new_students.csv): ");
+                    StudentDataLoader.load(file, list);
+                    System.out.println("List now (size = " + list.getSize() + "):");
+                    list.display();
+                    break;
+                }
+                case 10: {
+                    LinkedList t1 = testCase1NormalOperations();
+                    System.out.println("Test Case 1 finished, final size = " + t1.getSize() + ".");
+                    testCase2EdgeCases();
+                    section65RequiredExample();
+                    testCase3Performance();
+                    break;
+                }
+                case 11: {
+                    StudentDataLoader.save("students.csv", list);
+                    break;
+                }
+                case 0: {
+                    StudentDataLoader.save("students.csv", list);
+                    System.out.println("Saved. Goodbye.");
+                    return;
+                }
+                default: {
+                    System.out.println("Invalid choice. Please choose 0-11.");
+                    break;
+                }
+            }
+        }
+    }
+
+    /** Reads one student's five fields from the keyboard. */
+    private static StudentData readStudentData(Scanner in) {
+        StudentData s = new StudentData();
+        s.name = readText(in, "Name: ");
+        s.course = readText(in, "Course (e.g. CS201): ");
+        s.credit = readInt(in, "Credit hours (whole number): ");
+        s.grade = readDouble(in, "Grade (e.g. 90.0): ");
+        s.cgpa = readDouble(in, "CGPA (e.g. 3.75): ");
+        return s;
+    }
+
+    /** Reads a whole number, asking again until the input is valid. */
+    private static int readInt(Scanner in, String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            String line = in.nextLine().trim();
+            try {
+                return Integer.parseInt(line);
+            } catch (NumberFormatException e) {
+                System.out.println("Please enter a whole number.");
+            }
+        }
+    }
+
+    /** Reads a decimal number, asking again until the input is valid. */
+    private static double readDouble(Scanner in, String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            String line = in.nextLine().trim();
+            try {
+                return Double.parseDouble(line);
+            } catch (NumberFormatException e) {
+                System.out.println("Please enter a number (e.g. 90.0).");
+            }
+        }
+    }
+
+    /** Reads a line of text, asking again if it is empty. */
+    private static String readText(Scanner in, String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            String line = in.nextLine().trim();
+            if (!line.isEmpty()) {
+                return line;
+            }
+            System.out.println("Please type something.");
+        }
     }
 
     // ------------------------------------------------------------------

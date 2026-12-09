@@ -45,16 +45,21 @@ public class Main {
         System.out.println("Singly Linked List in Java (Student Records)");
         System.out.println("============================================================");
 
-        testCase1NormalOperations();
+        LinkedList list1 = testCase1NormalOperations();
         testCase2EdgeCases();
         section65RequiredExample();
         testCase3Performance();
+
+        System.out.println();
+        System.out.println("[SAVE] Save the Test Case 1 list to students.csv (extra feature: the same file now holds the updated list)");
+        StudentDataLoader.save("students.csv", list1);
+        System.out.println("Note: run the program again to load the updated file.");
     }
 
     // ------------------------------------------------------------------
     // TEST CASE 1: NORMAL OPERATIONS
     // ------------------------------------------------------------------
-    private static void testCase1NormalOperations() {
+    private static LinkedList testCase1NormalOperations() {
         System.out.println();
         System.out.println("------------------------------------------------------------");
         System.out.println("TEST CASE 1: NORMAL OPERATIONS (students.csv)");
@@ -122,11 +127,7 @@ public class Main {
 
         System.out.println();
         System.out.println("[T11] getSize() = " + list.getSize());
-
-        System.out.println();
-        System.out.println("[T12] save to students_saved.csv (extra feature: stores the list after all adds, inserts and deletes)");
-        StudentDataLoader.save("students_saved.csv", list);
-        System.out.println("Original students.csv is untouched.");
+        return list;
     }
 
     /** Prints a search result, including the required "not found" message. */

@@ -97,10 +97,10 @@ public class StudentDataLoader {
      * Saves the current list to a CSV file, header first, one student
      * per line, head to tail. Saving writes whatever the list holds
      * right now, so every add, insert and delete is reflected
-     * automatically, without any extra code per operation. The input
-     * file is never overwritten by this method unless the caller passes
-     * its name, so Main saves to students_saved.csv and leaves
-     * students.csv untouched.
+     * automatically, without any extra code per operation. Main calls
+     * this at the very end of the program, after every test case has
+     * read the original file, so the update never changes what the
+     * test cases themselves see.
      *
      * @param filePath path of the CSV file to write (e.g. "students_saved.csv")
      * @param list     the list to save

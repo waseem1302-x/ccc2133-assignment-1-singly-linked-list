@@ -92,10 +92,6 @@ Name: Daniel Wong, CGPA: 3.10
 
 [T11] getSize() = 5
 
-[T12] save to students_saved.csv (extra feature: stores the list after all adds, inserts and deletes)
-Saved 5 student(s) to students_saved.csv.
-Original students.csv is untouched.
-
 ------------------------------------------------------------
 TEST CASE 2: EDGE CASES
 ------------------------------------------------------------
@@ -179,25 +175,25 @@ Tail: Student1000, CGPA: 2.91
 1000-STUDENT OPERATION TIMINGS (average of 5 runs after 1 warmup run, System.nanoTime()):
 Operation                    Size before    Time (ns)      Size after    
 --------------------------------------------------------------------------------
-addLast (1 student)          1000           723            1001          
-deleteFirst                  1000           2441           999           
-deleteLast                   1000           86385          999           
-search last (worst)          1000           304310         1000          
-search first (best)          1000           747            1000          
-search missing               1000           171839         1000          
-getSize                      1000           180            1000          
+addLast (1 student)          1000           242            1001          
+deleteFirst                  1000           292            999           
+deleteLast                   1000           72675          999           
+search last (worst)          1000           139913         1000          
+search first (best)          1000           579            1000          
+search missing               1000           147076         1000          
+getSize                      1000           122            1000          
 
 SCALING BENCHMARK (average of 5 runs after 1 warmup run, System.nanoTime()):
 All times in nanoseconds (ns).
 Operation                         n=100        n=250        n=500       n=1000
 ----------------------------------------------------------------------
-addLast bulk load                 46441        85956       139424       112326
-search last (worst)               23689        59513       100096       147761
-search first (best)                 515          609          440          388
-search missing                    33412        43996        73217       145848
-deleteLast                         9880        23469        37722        82105
-deleteFirst                         426          399          270          354
-insertAt middle                    4252         8723        11583        24040
+addLast bulk load                 17282        46451        48135        99583
+search last (worst)               20350        41914        82379       148949
+search first (best)                 362          350          378          356
+search missing                    26207        35967        74990       155548
+deleteLast                         7183        17451        35695        70794
+deleteFirst                         232          240          242          302
+insertAt middle                    3436         6581        12268        24098
 
 Timing note: single-operation timings are in the low
 hundreds of nanoseconds, close to the resolution/noise floor
@@ -206,3 +202,7 @@ non-monotonic. Bulk addLast and worst-case search grow with
 n as Big-O theory predicts; the O(1) operations do not.
 
 END OF PROGRAM.
+
+[SAVE] Save the Test Case 1 list to students.csv (extra feature: the same file now holds the updated list)
+Saved 5 student(s) to students.csv.
+Note: run the program again to load the updated file.

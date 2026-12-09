@@ -1,0 +1,42 @@
+CCC2133 Assignment 1 - Performance Results (measured runs)
+JDK: Temurin OpenJDK 17.0.21.1, System.nanoTime(), 1 warmup run, average of 5 runs.
+Canonical run: run-output.txt (verification re-run, 25 November 2026).
+
+TEST CASE 3: PERFORMANCE EVALUATION (1,000 STUDENTS)
+------------------------------------------------------------
+Benchmark arrays loaded: 1000 records.
+Loaded 1000 student(s) from students1000.csv.
+getSize() = 1000 (loaded 1000, skipped 0)
+Head: Student001, CGPA: 2.62
+Tail: Student1000, CGPA: 2.91
+
+1000-STUDENT OPERATION TIMINGS (average of 5 runs after 1 warmup run, System.nanoTime()):
+Operation                    Size before    Time (ns)      Size after    
+--------------------------------------------------------------------------------
+addLast (1 student)          1000           627            1001          
+deleteFirst                  1000           366            999           
+deleteLast                   1000           71403          999           
+search last (worst)          1000           176737         1000          
+search first (best)          1000           442            1000          
+search missing               1000           155018         1000          
+getSize                      1000           108            1000          
+
+SCALING BENCHMARK (average of 5 runs after 1 warmup run, System.nanoTime()):
+All times in nanoseconds (ns).
+Operation                         n=100        n=250        n=500       n=1000
+----------------------------------------------------------------------
+addLast bulk load                 16232        40427        47953        98514
+search last (worst)               17306        47926        87894       147990
+search first (best)                 346          377          396          370
+search missing                    22830        40757        75507       146746
+deleteLast                         7353        17826        34952        72579
+deleteFirst                         288          250          282          288
+insertAt middle                    3016         8845        12765        26203
+
+Timing note: single-operation timings are in the low
+hundreds of nanoseconds, close to the resolution/noise floor
+of System.nanoTime(), so small-n values can look flat or
+non-monotonic. Bulk addLast and worst-case search grow with
+n as Big-O theory predicts; the O(1) operations do not.
+
+END OF PROGRAM.

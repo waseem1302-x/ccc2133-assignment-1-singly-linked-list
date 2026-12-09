@@ -1,0 +1,204 @@
+============================================================
+CCC2133 Data Structure and Algorithm Analysis - Assignment 1
+Singly Linked List in Java (Student Records)
+============================================================
+
+------------------------------------------------------------
+TEST CASE 1: NORMAL OPERATIONS (students.csv)
+------------------------------------------------------------
+Loaded 3 student(s) from students.csv.
+Initial list (size = 3):
+Name: Ali Bin Ahmad, CGPA: 3.42
+Name: Siti Nur, CGPA: 3.80
+Name: Kumar, CGPA: 2.95
+
+[T1] addFirst: Aisyah Binti Rahman, CS201, 3, 90.0, 3.75
+Size = 4
+Name: Aisyah Binti Rahman, CGPA: 3.75
+Name: Ali Bin Ahmad, CGPA: 3.42
+Name: Siti Nur, CGPA: 3.80
+Name: Kumar, CGPA: 2.95
+
+[T2] addLast: Daniel Wong, CS211, 3, 78.0, 3.10
+Size = 5
+Name: Aisyah Binti Rahman, CGPA: 3.75
+Name: Ali Bin Ahmad, CGPA: 3.42
+Name: Siti Nur, CGPA: 3.80
+Name: Kumar, CGPA: 2.95
+Name: Daniel Wong, CGPA: 3.10
+
+[T3] insertAt(0): Zara Khan, CS101, 2, 88.0, 3.60 (at head)
+Size = 6
+Name: Zara Khan, CGPA: 3.60
+Name: Aisyah Binti Rahman, CGPA: 3.75
+Name: Ali Bin Ahmad, CGPA: 3.42
+Name: Siti Nur, CGPA: 3.80
+Name: Kumar, CGPA: 2.95
+Name: Daniel Wong, CGPA: 3.10
+
+[T4] insertAt(3): Farah Lee, CS213, 4, 82.5, 3.30 (middle)
+Size = 7
+Name: Zara Khan, CGPA: 3.60
+Name: Aisyah Binti Rahman, CGPA: 3.75
+Name: Ali Bin Ahmad, CGPA: 3.42
+Name: Farah Lee, CGPA: 3.30
+Name: Siti Nur, CGPA: 3.80
+Name: Kumar, CGPA: 2.95
+Name: Daniel Wong, CGPA: 3.10
+
+[T5] insertAt(size): Omar Farouk, CS301, 3, 69.0, 2.80 (at tail)
+Size = 8
+Name: Zara Khan, CGPA: 3.60
+Name: Aisyah Binti Rahman, CGPA: 3.75
+Name: Ali Bin Ahmad, CGPA: 3.42
+Name: Farah Lee, CGPA: 3.30
+Name: Siti Nur, CGPA: 3.80
+Name: Kumar, CGPA: 2.95
+Name: Daniel Wong, CGPA: 3.10
+Name: Omar Farouk, CGPA: 2.80
+
+[T6] search("Siti Nur")
+Student "Siti Nur" found at index 4.
+
+[T7] search("Nobody Here") - not in the list
+Student "Nobody Here" not found in the list.
+
+[T8] deleteFirst()
+Size = 7
+Name: Aisyah Binti Rahman, CGPA: 3.75
+Name: Ali Bin Ahmad, CGPA: 3.42
+Name: Farah Lee, CGPA: 3.30
+Name: Siti Nur, CGPA: 3.80
+Name: Kumar, CGPA: 2.95
+Name: Daniel Wong, CGPA: 3.10
+Name: Omar Farouk, CGPA: 2.80
+
+[T9] deleteLast()
+Size = 6
+Name: Aisyah Binti Rahman, CGPA: 3.75
+Name: Ali Bin Ahmad, CGPA: 3.42
+Name: Farah Lee, CGPA: 3.30
+Name: Siti Nur, CGPA: 3.80
+Name: Kumar, CGPA: 2.95
+Name: Daniel Wong, CGPA: 3.10
+
+[T10] deleteAt(2)
+Size = 5
+Name: Aisyah Binti Rahman, CGPA: 3.75
+Name: Ali Bin Ahmad, CGPA: 3.42
+Name: Siti Nur, CGPA: 3.80
+Name: Kumar, CGPA: 2.95
+Name: Daniel Wong, CGPA: 3.10
+
+[T11] getSize() = 5
+
+------------------------------------------------------------
+TEST CASE 2: EDGE CASES
+------------------------------------------------------------
+
+[E1] insertAt(-1) and insertAt(size + 5) on a 3-student list
+Loaded 3 student(s) from students.csv.
+Invalid index -1. Valid range for insert: 0 to 3.
+insertAt(-1) returned: false
+Invalid index 8. Valid range for insert: 0 to 3.
+insertAt(size + 5) returned: false
+Size unchanged = 3 (list intact):
+Name: Ali Bin Ahmad, CGPA: 3.42
+Name: Siti Nur, CGPA: 3.80
+Name: Kumar, CGPA: 2.95
+
+[E2] deleteFirst / deleteLast / deleteAt(0) on an EMPTY list
+Cannot deleteFirst: the list is empty.
+deleteFirst() on empty list returned: false
+Cannot deleteLast: the list is empty.
+deleteLast() on empty list returned: false
+Invalid index 0. Valid range for delete: 0 to -1.
+deleteAt(0) on empty list returned: false
+Size = 0
+(list is empty)
+
+[E3] search for a non-existent student
+Student "Ghost Student" not found in the list.
+
+[E4] Single-node list: add one student, then delete it
+After addLast, size = 1
+Name: Solo Student, CGPA: 3.20
+deleteFirst() returned: true
+After deleteFirst, size = 0
+(list is empty)
+
+[E5] Single-node list: deleteLast on the only node
+deleteLast() returned: true
+After deleteLast, size = 0
+(list is empty)
+
+[E6] deleteAt with invalid index on a non-empty list
+Invalid index 99. Valid range for delete: 0 to 2.
+deleteAt(99) returned: false
+Size unchanged = 3
+
+------------------------------------------------------------
+SECTION 6.5 REQUIRED EXAMPLE: Bob Brown, CGPA 3.5, index 1
+------------------------------------------------------------
+Note: the assignment gives only Bob Brown's name and CGPA
+(3.5). The remaining fields are stated explicitly here:
+course = CS201, credit = 3, grade = 88.0, cgpa = 3.5.
+Loaded 3 student(s) from students.csv.
+
+BEFORE (list from students.csv, size = 3):
+Name: Ali Bin Ahmad, CGPA: 3.42
+Name: Siti Nur, CGPA: 3.80
+Name: Kumar, CGPA: 2.95
+
+Insert Bob Brown (CS201, 3, 88.0, 3.5) at index 1:
+AFTER INSERT (size = 4):
+Name: Ali Bin Ahmad, CGPA: 3.42
+Name: Bob Brown, CGPA: 3.50
+Name: Siti Nur, CGPA: 3.80
+Name: Kumar, CGPA: 2.95
+
+Delete the first student (deleteFirst):
+AFTER DELETE FIRST (size = 3):
+Name: Bob Brown, CGPA: 3.50
+Name: Siti Nur, CGPA: 3.80
+Name: Kumar, CGPA: 2.95
+
+------------------------------------------------------------
+TEST CASE 3: PERFORMANCE EVALUATION (1,000 STUDENTS)
+------------------------------------------------------------
+Benchmark arrays loaded: 1000 records.
+Loaded 1000 student(s) from students1000.csv.
+getSize() = 1000 (loaded 1000, skipped 0)
+Head: Student001, CGPA: 2.62
+Tail: Student1000, CGPA: 2.91
+
+1000-STUDENT OPERATION TIMINGS (average of 5 runs after 1 warmup run, System.nanoTime()):
+Operation                    Size before    Time (ns)      Size after    
+--------------------------------------------------------------------------------
+addLast (1 student)          1000           627            1001          
+deleteFirst                  1000           366            999           
+deleteLast                   1000           71403          999           
+search last (worst)          1000           176737         1000          
+search first (best)          1000           442            1000          
+search missing               1000           155018         1000          
+getSize                      1000           108            1000          
+
+SCALING BENCHMARK (average of 5 runs after 1 warmup run, System.nanoTime()):
+All times in nanoseconds (ns).
+Operation                         n=100        n=250        n=500       n=1000
+----------------------------------------------------------------------
+addLast bulk load                 16232        40427        47953        98514
+search last (worst)               17306        47926        87894       147990
+search first (best)                 346          377          396          370
+search missing                    22830        40757        75507       146746
+deleteLast                         7353        17826        34952        72579
+deleteFirst                         288          250          282          288
+insertAt middle                    3016         8845        12765        26203
+
+Timing note: single-operation timings are in the low
+hundreds of nanoseconds, close to the resolution/noise floor
+of System.nanoTime(), so small-n values can look flat or
+non-monotonic. Bulk addLast and worst-case search grow with
+n as Big-O theory predicts; the O(1) operations do not.
+
+END OF PROGRAM.

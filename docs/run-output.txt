@@ -92,6 +92,10 @@ Name: Daniel Wong, CGPA: 3.10
 
 [T11] getSize() = 5
 
+[T12] save to students_saved.csv (extra feature: stores the list after all adds, inserts and deletes)
+Saved 5 student(s) to students_saved.csv.
+Original students.csv is untouched.
+
 ------------------------------------------------------------
 TEST CASE 2: EDGE CASES
 ------------------------------------------------------------
@@ -175,25 +179,25 @@ Tail: Student1000, CGPA: 2.91
 1000-STUDENT OPERATION TIMINGS (average of 5 runs after 1 warmup run, System.nanoTime()):
 Operation                    Size before    Time (ns)      Size after    
 --------------------------------------------------------------------------------
-addLast (1 student)          1000           627            1001          
-deleteFirst                  1000           366            999           
-deleteLast                   1000           71403          999           
-search last (worst)          1000           176737         1000          
-search first (best)          1000           442            1000          
-search missing               1000           155018         1000          
-getSize                      1000           108            1000          
+addLast (1 student)          1000           723            1001          
+deleteFirst                  1000           2441           999           
+deleteLast                   1000           86385          999           
+search last (worst)          1000           304310         1000          
+search first (best)          1000           747            1000          
+search missing               1000           171839         1000          
+getSize                      1000           180            1000          
 
 SCALING BENCHMARK (average of 5 runs after 1 warmup run, System.nanoTime()):
 All times in nanoseconds (ns).
 Operation                         n=100        n=250        n=500       n=1000
 ----------------------------------------------------------------------
-addLast bulk load                 16232        40427        47953        98514
-search last (worst)               17306        47926        87894       147990
-search first (best)                 346          377          396          370
-search missing                    22830        40757        75507       146746
-deleteLast                         7353        17826        34952        72579
-deleteFirst                         288          250          282          288
-insertAt middle                    3016         8845        12765        26203
+addLast bulk load                 46441        85956       139424       112326
+search last (worst)               23689        59513       100096       147761
+search first (best)                 515          609          440          388
+search missing                    33412        43996        73217       145848
+deleteLast                         9880        23469        37722        82105
+deleteFirst                         426          399          270          354
+insertAt middle                    4252         8723        11583        24040
 
 Timing note: single-operation timings are in the low
 hundreds of nanoseconds, close to the resolution/noise floor

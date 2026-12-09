@@ -68,6 +68,16 @@ public class Student {
         return cgpa;
     }
 
+    /**
+     * Returns this record as one CSV line in the file format:
+     * name,course,credit,grade,cgpa.
+     */
+    public String toCsvLine() {
+        return name + "," + course + "," + credit
+                + "," + String.format("%.1f", grade)
+                + "," + String.format("%.2f", cgpa);
+    }
+
     @Override
     public String toString() {
         return "Name: " + name + ", Course: " + course + ", Credit: " + credit

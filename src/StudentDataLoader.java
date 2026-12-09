@@ -1,6 +1,8 @@
 import java.io.BufferedReader;
+import java.io.BufferedWriter;
 import java.io.FileNotFoundException;
 import java.io.FileReader;
+import java.io.FileWriter;
 import java.io.IOException;
 
 /**
@@ -20,6 +22,10 @@ import java.io.IOException;
  * malformed or invalid line (wrong field count, non-numeric credit /
  * grade / CGPA, or a value rejected by {@link Student} validation) is
  * skipped and counted, so one bad line can never destroy a good file.</p>
+ *
+ * <p>Extra feature, not part of the assignment: {@code save} writes the
+ * current list back to a CSV file, so adds, inserts and deletes can be
+ * stored. The assignment itself only requires reading from CSV.</p>
  */
 public class StudentDataLoader {
 
@@ -85,6 +91,31 @@ public class StudentDataLoader {
         System.out.println("Loaded " + loaded + " student(s) from " + filePath
                 + (skipped > 0 ? " (" + skipped + " invalid line(s) skipped)." : "."));
         return new LoadResult(loaded, skipped);
+    }
+
+    /**
+     * Saves the current list to a CSV file, header first, one student
+     * per line, head to tail. Saving writes whatever the list holds
+     * right now, so every add, insert and delete is reflected
+     * automatically, without any extra code per operation. The input
+     * file is never overwritten by this method unless the caller passes
+     * its name, so Main saves to students_saved.csv and leaves
+     * students.csv untouched.
+     *
+     * @param filePath path of the CSV file to write (e.g. "students_saved.csv")
+     * @param list     the list to save
+     * @return true if the file was written, false if writing failed
+     */
+    public static boolean save(String filePath, LinkedList list) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath))) {
+            writer.write(list.toCsvText());
+            writer.newLine();
+        } catch (IOException e) {
+            System.out.println("Error writing file " + filePath + ": " + e.getMessage());
+            return false;
+        }
+        System.out.println("Saved " + list.getSize() + " student(s) to " + filePath + ".");
+        return true;
     }
 
     /**

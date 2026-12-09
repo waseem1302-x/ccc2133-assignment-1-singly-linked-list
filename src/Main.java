@@ -122,6 +122,11 @@ public class Main {
 
         System.out.println();
         System.out.println("[T11] getSize() = " + list.getSize());
+
+        System.out.println();
+        System.out.println("[T12] save to students_saved.csv (extra feature: stores the list after all adds, inserts and deletes)");
+        StudentDataLoader.save("students_saved.csv", list);
+        System.out.println("Original students.csv is untouched.");
     }
 
     /** Prints a search result, including the required "not found" message. */

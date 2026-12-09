@@ -266,4 +266,23 @@ public class LinkedList extends AbstractStudentList {
     public Student getTailStudent() {
         return tail == null ? null : tail.getData();
     }
+
+    /**
+     * Returns the whole list as CSV text: the header line followed by
+     * one line per student, head to tail. Best case O(n), worst case
+     * O(n): every node is visited once. This is the export used by
+     * StudentDataLoader.save, so a saved file always reflects the
+     * current list, after every add, insert and delete.
+     *
+     * @return CSV text for the current list contents
+     */
+    public String toCsvText() {
+        StringBuilder text = new StringBuilder("name,course,credit,grade,cgpa");
+        StudentNode current = head;
+        while (current != null) {
+            text.append("\n").append(current.getData().toCsvLine());
+            current = current.getNext();
+        }
+        return text.toString();
+    }
 }

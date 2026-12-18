@@ -267,6 +267,52 @@ public class LinkedList extends AbstractStudentList {
         return tail == null ? null : tail.getData();
     }
 
+    // ------------------------------------------------------------------
+    // METHOD NAMES FROM THE ASSIGNMENT BRIEF
+    // The brief lists: insertAtBeginning, insertAtEnd, insertAt,
+    // deleteFirst, deleteLast, deleteAt, searchByName, display, size
+    // and isEmpty. insertAt, deleteFirst, deleteLast, deleteAt and
+    // display already carry those names above; the methods below give
+    // the remaining brief names to the same operations.
+    // ------------------------------------------------------------------
+
+    /** Brief name for addFirst: insert a student at the beginning. O(1). */
+    public boolean insertAtBeginning(String name, String course, int credit, double grade, double cgpa) {
+        return addFirst(name, course, credit, grade, cgpa);
+    }
+
+    /** Brief name for addLast: insert a student at the end. O(1) with tail. */
+    public boolean insertAtEnd(String name, String course, int credit, double grade, double cgpa) {
+        return addLast(name, course, credit, grade, cgpa);
+    }
+
+    /**
+     * Searches for a student by name and returns the matching record,
+     * or null if no student has that name. Best case O(1) when the
+     * match is the head node; worst case O(n) when the match is last
+     * or the name is absent.
+     */
+    public Student searchByName(String name) {
+        StudentNode current = head;
+        while (current != null) {
+            if (current.getData().getName().equals(name)) {
+                return current.getData();
+            }
+            current = current.getNext();
+        }
+        return null;
+    }
+
+    /** Brief name for getSize: number of students in the list. O(1). */
+    public int size() {
+        return size;
+    }
+
+    /** True if the list holds no students. O(1). */
+    public boolean isEmpty() {
+        return size == 0;
+    }
+
     /**
      * Returns the whole list as CSV text: the header line followed by
      * one line per student, head to tail. Best case O(n), worst case
